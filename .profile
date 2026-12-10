@@ -6,10 +6,6 @@ if [ -d "$HOME/.local/bin" ]; then
 	export PATH="$HOME/.local/bin:$PATH"
 fi
 
-if uwsm check may-start; then
-	exec uwsm start default
-fi
-
 . "$HOME/.ghcup/env"
 
 # nix
@@ -19,5 +15,10 @@ fi
 
 if [ -d "$HOME/.nix-profile/share" ]; then
 	export XDG_DATA_DIRS="$HOME/.nix-profile/share:$XDG_DATA_DIRS"
+fi
+
+# start WM
+if uwsm check may-start; then
+	exec uwsm start default
 fi
 
