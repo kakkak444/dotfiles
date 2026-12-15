@@ -9,6 +9,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nixgl = {
+      url = "github:nix-community/nixGL";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     yaskkserv2 = {
       url = "github:wachikun/yaskkserv2";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -20,11 +25,12 @@
   };
 
   outputs =
-    { nixpkgs, home-manager, yaskkserv2, conv-unicode-skkserv, ... }:
+    { nixpkgs, home-manager, nixgl, yaskkserv2, conv-unicode-skkserv, ... }:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs {
         inherit system;
+	overlays = [ nixgl.overlay ];
       };
       extraFlakes = {
         yaskkserv2 = yaskkserv2 // { packages = builtins.mapAttrs (system: pkgsSet: {

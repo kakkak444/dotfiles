@@ -4,6 +4,12 @@ let basePath = ../.;
 in
 
 {
+  targets.genericLinux.nixGL = {
+    packages = pkgs.nixgl;
+    offloadWrapper = "nvidiaPrime";
+    defaultWrapper = "mesa";
+  };
+
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
   home.username = "glabyl";
