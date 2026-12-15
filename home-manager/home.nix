@@ -68,6 +68,10 @@ in
     #   org.gradle.daemon.idletimeout=3600000
     # '';
 
+    ".local/bin/take-screenshot-monitor" = {
+      source = "${basePath}/.local/bin/take-screenshot-monitor";
+      executable = true;
+    };
   };
 
   # Home Manager can also manage your environment variables through
