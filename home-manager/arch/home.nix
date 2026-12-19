@@ -25,7 +25,9 @@ in
   home.stateVersion = "26.05"; # Please read the comment before changing.
 
   imports = [
+    ../common
     ./nvim.nix
+    ./bash.nix
   ];
 
   # The home.packages option allows you to install Nix packages into your
@@ -95,28 +97,6 @@ in
   #
   home.sessionVariables = {
     # EDITOR = "emacs";
-  };
-
-  programs.direnv = {
-    enable = true;
-    enableBashIntegration = true;
-    nix-direnv.enable = true;
-  };
-
-  programs.bash = {
-    enable = true;
-    logoutExtra = builtins.readFile "${basePath}/.bash_logout";
-    profileExtra = builtins.readFile "${basePath}/.profile";
-    shellAliases = {
-      ls   = "ls --color=auto";
-      la   = "ls -a";
-      ll   = "ls -l";
-      l    = "ls";
-      grep = "grep --color=auto";
-    };
-    initExtra = ''
-      PS1='[\u@\h \w]\$ '
-    '';
   };
 
   # Let Home Manager install and manage itself.
