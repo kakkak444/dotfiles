@@ -76,6 +76,11 @@
       executable = true;
       recursive = true;
     };
+
+    ".local/share" = {
+      source = "${rootPath}/dot_local/share";
+      recursive = true;
+    };
   };
 
   # Home Manager can also manage your environment variables through
