@@ -1,6 +1,6 @@
 { config, pkgs, extraFlakes, ... }:
 
-let basePath = ../.;
+let basePath = ../../.;
 in
 
 {
@@ -56,7 +56,7 @@ in
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
   # plain files is through 'home.file'.
-  home.file = ( import ./mapFileSimple.nix { inherit (pkgs) lib; inherit basePath; } [
+  home.file = ( import ../mapFileSimple.nix { inherit (pkgs) lib; inherit basePath; } [
     ".vimrc"
     ".config"
   ] ) // {
