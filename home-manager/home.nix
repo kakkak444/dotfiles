@@ -34,6 +34,9 @@ in
     # # Adds the 'hello' command to your environment. It prints a friendly
     # # "Hello, world!" when run.
     # pkgs.hello
+
+    pkgs.nixd
+
     extraFlakes.yaskkserv2.packages.${pkgs.stdenv.hostPlatform.system}.default
     extraFlakes.conv-unicode-skkserv.packages.${pkgs.stdenv.hostPlatform.system}.default
 
