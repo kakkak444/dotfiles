@@ -1,4 +1,4 @@
-{ config, pkgs, extraFlakes, ... }:
+{ ... }:
 
 {
   programs.bash = {

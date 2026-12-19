@@ -27,6 +27,7 @@
   outputs =
     { nixpkgs, home-manager, nixgl, yaskkserv2, conv-unicode-skkserv, ... }:
     let
+      rootPath = ./.;
       system = "x86_64-linux";
       pkgs = import nixpkgs {
         inherit system;
@@ -54,7 +55,7 @@
         # Optionally use extraSpecialArgs
         # to pass through arguments to home.nix
         extraSpecialArgs = {
-          inherit extraFlakes;
+          inherit extraFlakes rootPath;
         };
       };
     };

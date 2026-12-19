@@ -1,7 +1,4 @@
-{ config, pkgs, extraFlakes, ... }:
-
-let basePath = ../../.;
-in
+{ config, pkgs, extraFlakes, rootPath, ... }:
 
 {
   targets.genericLinux.nixGL = {
@@ -58,7 +55,7 @@ in
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
   # plain files is through 'home.file'.
-  home.file = ( import ../mapFileSimple.nix { inherit (pkgs) lib; inherit basePath; } [
+  home.file = ( import ../mapFileSimple.nix { inherit (pkgs) lib; basePath = rootPath; } [
     ".vimrc"
     ".config"
   ] ) // {
@@ -74,7 +71,7 @@ in
     # '';
 
     ".local/bin/take-screenshot-monitor" = {
-      source = "${basePath}/.local/bin/take-screenshot-monitor";
+      source = "${rootPath}/.local/bin/take-screenshot-monitor";
       executable = true;
     };
   };

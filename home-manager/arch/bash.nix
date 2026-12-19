@@ -1,9 +1,9 @@
-{ config, pkgs, extraFlakes, ... }:
+{ lib, ... }:
 
 {
   programs.bash = {
     enable = true;
-    profileExtra = pkgs.lib.mkAfter ''
+    profileExtra = lib.mkAfter ''
       . "$HOME/.ghcup/env"
 
       if [ -d "$HOME/.nix-profile/bin" ]; then
