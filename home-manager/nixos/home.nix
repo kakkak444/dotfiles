@@ -34,6 +34,12 @@ in
     };
   };
 
+  xdg.dataFile."fcitx5/skk/dictionary_list".text = ''
+    encoding=UTF-8,host=localhost,port=1179,type=server
+    encoding=UTF-8,file=$FCITX_CONFIG_DIR/skk/user.dict,mode=readwrite,type=file
+    host=localhost,port=1178,type=server
+  '';
+
   home.sessionVariables = {
 
   };
