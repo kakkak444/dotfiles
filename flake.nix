@@ -58,5 +58,13 @@
           inherit extraFlakes rootPath;
         };
       };
+
+      homeManagerModules.default = {
+        imports = [ ./home-manager/nixos/home.nix ];
+
+        _module.args = {
+          inherit extraFlakes rootPath;
+        };
+      };
     };
 }
