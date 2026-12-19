@@ -71,6 +71,10 @@
       recursive = true;
     };
 
+    ".config/waybar/config.jsonc" = {
+      source = "${rootPath}/dot_config/waybar/config.arch.jsonc";
+    };
+
     ".local/bin" = {
       source = "${rootPath}/dot_local/bin";
       executable = true;
