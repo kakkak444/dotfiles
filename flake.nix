@@ -30,7 +30,7 @@
       system = "x86_64-linux";
       pkgs = import nixpkgs {
         inherit system;
-	overlays = [ nixgl.overlay ];
+        overlays = [ nixgl.overlay ];
       };
       extraFlakes = {
         yaskkserv2 = yaskkserv2 // { packages = builtins.mapAttrs (system: pkgsSet: {
