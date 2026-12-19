@@ -1,6 +1,15 @@
-{ ... }:
+{ rootPath, ... }:
 
 {
+  home.file.".vimrc".text = ''
+    syntax on
+    set mouse=
+    set autoindent
+    set hlsearch
+    set ignorecase
+    set smartcase
+  '';
+
   programs.bash = {
     enable = true;
     profileExtra = ''

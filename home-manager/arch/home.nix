@@ -1,5 +1,17 @@
 { config, pkgs, extraFlakes, rootPath, ... }:
 
+let
+  take-screenshot-monitor = pkgs.writeShellScriptBin "take-screenshot-monitor" ''
+    set -eu
+
+    SCALE=$(hyprctl monitors -j | jq -r ".[] | select(.focused) | .scale")
+    MONITOR=$(hyprctl monitors -j | jq -r ".[] | select(.focused) | .name")
+
+    grim -o ''${MONITOR} -s ''${SCALE} - | satty -f - --copy-command wl-copy -o "~/Pictures/Screenshots/%Y%m%d_%H%M%S.png"
+  '';
+
+in
+
 {
   targets.genericLinux.nixGL = {
     packages = pkgs.nixgl;
@@ -36,6 +48,8 @@
 
     pkgs.nixd
 
+    take-screenshot-monitor
+
     extraFlakes.yaskkserv2.packages.${pkgs.stdenv.hostPlatform.system}.default
     extraFlakes.conv-unicode-skkserv.packages.${pkgs.stdenv.hostPlatform.system}.default
 
@@ -56,7 +70,6 @@
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
   # plain files is through 'home.file'.
   home.file = ( import ../mapFileSimple.nix { inherit (pkgs) lib; basePath = rootPath; } [
-    ".vimrc"
     ".config"
   ] ) // {
     # # Building this configuration will create a copy of 'dotfiles/screenrc' in
@@ -69,11 +82,6 @@
     #   org.gradle.console=verbose
     #   org.gradle.daemon.idletimeout=3600000
     # '';
-
-    ".local/bin/take-screenshot-monitor" = {
-      source = "${rootPath}/.local/bin/take-screenshot-monitor";
-      executable = true;
-    };
   };
 
   # Home Manager can also manage your environment variables through
