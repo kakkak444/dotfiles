@@ -27,6 +27,7 @@
   outputs =
     { nixpkgs, home-manager, nixgl, yaskkserv2, conv-unicode-skkserv, ... }:
     let
+      rootPath = ./.;
       system = "x86_64-linux";
       pkgs = import nixpkgs {
         inherit system;
@@ -44,17 +45,17 @@
       };
     in
     {
-      homeConfigurations."glabyl" = home-manager.lib.homeManagerConfiguration {
+      homeConfigurations."glabyl@ARCH-DESKTOP" = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
 
         # Specify your home configuration modules here, for example,
         # the path to your home.nix.
-        modules = [ ./home-manager/home.nix ];
+        modules = [ ./home-manager/arch/home.nix ];
 
         # Optionally use extraSpecialArgs
         # to pass through arguments to home.nix
         extraSpecialArgs = {
-          inherit extraFlakes;
+          inherit extraFlakes rootPath;
         };
       };
     };

@@ -1,9 +1,8 @@
-#!/bin/bash
+#!/bin/sh
 
 set -eu
 
 SCALE=$(hyprctl monitors -j | jq -r ".[] | select(.focused) | .scale")
 MONITOR=$(hyprctl monitors -j | jq -r ".[] | select(.focused) | .name")
 
-grim -o ${MONITOR} -s ${SCALE} - | satty -f - --copy-command wl-copy -o "~/Pictures/Screenshots/%Y%m%d_%H%M%S.png"
-
+grim -o ''${MONITOR} -s ''${SCALE} - | satty -f - --copy-command wl-copy -o "~/Pictures/Screenshots/%Y%m%d_%H%M%S.png"
