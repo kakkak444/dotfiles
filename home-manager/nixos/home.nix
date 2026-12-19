@@ -33,5 +33,13 @@ in
 
   };
 
+  home.language = {
+    base = "en_US.UTF-8";
+    ctype = "C.UTF-8";
+    measurement = "C.UTF-8";
+    monetary = "ja_JP.UTF-8";
+    numeric = "C.UTF-8";
+  };
+
   programs.home-manager.enable = true;
 }
