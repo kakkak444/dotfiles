@@ -22,6 +22,10 @@ in
       recursive = true;
     };
 
+    ".config/waybar/config.jsonc" = {
+      source = "${rootPath}/dot_config/waybar/config.nixos.jsonc";
+    };
+
     ".local/bin" = {
       source = "${rootPath}/dot_local/bin";
       executable = true;
