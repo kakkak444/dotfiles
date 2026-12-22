@@ -8,10 +8,10 @@
     "group/left" : {
         "orientation": "horizontal",
         "modules" : [
-		"cpu",
-		"load",
-		"sway/workspaces", 
-		"mpris"
+            "cpu",
+            "load",
+            "sway/workspaces",
+            "mpris"
         ]
     },
 
@@ -42,13 +42,13 @@
         "orientation": "horizontal",
         "modules" : [
             "bluetooth",
-	    "group/group-volume",
-	    "group/group-backlight",
-	    "network",
-	    "tray",
-	    "memory",
-	    "temperature",
-	    "custom/ctlcenter"
+            "group/group-volume",
+            "group/group-backlight",
+            "network",
+            "tray",
+            "memory",
+            "temperature",
+            "custom/ctlcenter"
         ]
     },
 
