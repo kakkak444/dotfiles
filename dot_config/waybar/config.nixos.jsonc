@@ -10,6 +10,8 @@
         "modules" : [
             "cpu",
             "load",
+            "battery",
+            "power-profiles-daemon",
             "sway/workspaces",
             "mpris"
         ]
@@ -24,19 +26,17 @@
         },
         "modules" : [
             "custom/arrow-right",
-            "battery",
-            "cpu",
-            "load"
+            "battery"
         ]
     },
 
-    "group/left-hidden-top" : {
-        "orientation": "horizontal",
-        "modules" : [
-        	"power-profiles-daemon",
-        	"group/left-hidden"
-        ]
-    },
+    // "group/left-hidden-top" : {
+    //     "orientation": "horizontal",
+    //     "modules" : [
+    //     	"power-profiles-daemon",
+    //     	"group/left-hidden"
+    //     ]
+    // },
 
     "group/right" : {
         "orientation": "horizontal",

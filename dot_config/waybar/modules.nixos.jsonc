@@ -30,6 +30,7 @@
         "cursor": true,
         "on-scroll-up": "swaymsg workspace prev",
         "on-scroll-down": "swaymsg workspace next",
+        "hide-empty": true,
         "format-icons": {
             "active": "󰮯",
             "persistent": "",
