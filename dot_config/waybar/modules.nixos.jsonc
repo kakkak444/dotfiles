@@ -25,7 +25,7 @@
         }
     },
 
-    "sway/workspace": {
+    "sway/workspaces": {
         "format": "{icon}",
         "cursor": true,
         "on-scroll-up": "swaymsg workspace prev",
