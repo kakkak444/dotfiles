@@ -26,6 +26,10 @@ in
       source = "${rootPath}/dot_config/waybar/config.nixos.jsonc";
     };
 
+    ".config/waybar/style.css" = {
+      source = "${rootPath}/dot_config/waybar/style.nixos.css";
+    };
+
     ".local/bin" = {
       source = "${rootPath}/dot_local/bin";
       executable = true;
