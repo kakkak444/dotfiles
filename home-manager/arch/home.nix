@@ -75,6 +75,10 @@
       source = "${rootPath}/dot_config/waybar/config.arch.jsonc";
     };
 
+    ".config/waybar/style.css" = {
+      source = "${rootPath}/dot_config/waybar/style.arch.css";
+    };
+
     ".local/bin" = {
       source = "${rootPath}/dot_local/bin";
       executable = true;
