@@ -25,6 +25,19 @@
         }
     },
 
+    "sway/workspaces": {
+        "format": "{icon}",
+        "cursor": true,
+        "on-scroll-up": "swaymsg workspace prev",
+        "on-scroll-down": "swaymsg workspace next",
+        "hide-empty": true,
+        "format-icons": {
+            "active": "󰮯",
+            "persistent": "",
+            "empty": ""
+        }
+    },
+
     "hyprland/window" : {
         "max-length": 45
     },
@@ -82,8 +95,8 @@
         "tooltip-format": "{volume}%",
         "format-muted": "<span size='12pt'>󰝟</span>",
         "scroll-step": 2,
-        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
-        "on-click-right": "hyprctl eval \"hl.exec_cmd('pavucontrol -t 4')\"",
+        "on-click": "wpctl set-mute @DEFAULT_SINK@ toggle",
+        "on-click-right": "swaymsg exec pavucontrol -t 4",
         "format-icons": {
             "headphone": "",
             "hands-free": "",
@@ -103,7 +116,7 @@
         "min": 0,
         "max": 100,
         "cursor": true,
-        "on-click-right": "hyprctl eval \"hl.exec_cmd('pavucontrol -t 4')\""
+        "on-click-right": "swaymsg exec pavucontrol -t 4"
     },
 
     "backlight/slider": {
@@ -124,8 +137,7 @@
         "menu-actions": {
   			"action-1": "nmcli radio wifi off",
   			"action-2": "nmcli radio wifi on",
-            "action-3": "hyprctl eval \"hl.exec_cmd('alacritty -e nmtui')\"",
-            "action-4": "hyprctl eval \"hl.exec_cmd('nm-connection-editor')\""
+            "action-3": "swaymsg exec ghostty -e nmtui"
   		}
     },
 
@@ -139,24 +151,23 @@
         "tooltip-format": "{device_enumerate}",
         "tooltip-format-enumerate-connected": "{device_alias}",
         "tooltip-format-enumerate-connected-battery": "{device_alias}   {device_battery_percentage}%",
-        "on-click": "~/.local/bin/toggle_bluetooth &",
-        "on-click-right": "hyprctl eval \"hl.exec_cmd('blueman-manager')\""
+        "on-click-right": "swaymsg exec blueman-manager"
     },
 
-    // "battery": {
-    //     "interval": 20,
-    //     "full-at": 100,
-    //     "tooltip": true,
-    //     "format-full": "",
-    //     "format": "{icon} {capacity}%",
-    //     "format-time": "{H}:{M:02}",
-    //     "format-charging": " {capacity}% ({time})",
-    //     "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂂", "󰁹"],
-    //     "states": {
-    //         "warning": 30,
-    //         "critical": 15
-    //     }
-    // },
+    "battery": {
+        "interval": 20,
+        "full-at": 100,
+        "tooltip": true,
+        "format-full": "",
+        "format": "{icon} {capacity}%",
+        "format-time": "{H}:{M:02}",
+        "format-charging": " {capacity}% ({time})",
+        "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂂", "󰁹"],
+        "states": {
+            "warning": 30,
+            "critical": 15
+        }
+    },
 
     "clock": {
         "timezone": "Asia/Tokyo",
@@ -188,15 +199,15 @@
         "max-length": 45
     },
 
-    // "power-profiles-daemon": {
-    //     "format": "{icon}",
-    //     "tooltip-format": "Power profile: {profile}",
-    //     "format-icons": {
-    //         "performance": "",
-    //         "balanced": "",
-    //         "power-saver": ""
-    //     }
-    // },
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Power profile: {profile}",
+        "format-icons": {
+            "performance": "",
+            "balanced": "",
+            "power-saver": ""
+        }
+    },
 
     // "custom/start": {
     //     "format": "",
@@ -206,30 +217,7 @@
     "custom/ctlcenter" : {
         "tooltip" : false,
         "format" : "",
-        "on-click" : "swaync-client -t",
-        "menu": "on-click-right",
-        "menu-file": "~/.config/waybar/context/ctlcenter.xml",
-        "menu-actions": {
-            "action-1-1": "hyprctl eval \"hl.exec_cmd('alacritty -e htop')\"",
-            "action-1-2": "hyprctl eval \"hl.exec_cmd('alacritty -e nvtop')\"",
-            "action-1-3": "hyprctl eval \"hl.exec_cmd('alacritty -e pkexec powertop')\"",
-            "action-1-4": "hyprctl eval \"hl.exec_cmd('missioncenter' )\"",
-
-            // "action-2-1": "hyprctl eval \"hl.exec_cmd('nwg-look')\"",
-            // "action-2-2": "hyprctl eval \"hl.exec_cmd('qt6ct')\"",
-            // "action-2-3": "hyprctl eval \"hl.exec_cmd('kvantummanager')\"",
-
-
-            // "action-3-1": "~/.local/bin/refreshrate 60",
-	    // "action-3-2": "~/.local/bin/refreshrate 90",
-	    // "action-3-3": "~/.local/bin/refreshrate 144",
-
-            // "action-4-1": "~/.local/bin/caffeine shutdown",
-            // "action-4-2": "~/.local/bin/caffeine handle-lid-switch",
-
-            // "action-5": "~/.local/bin/powersafe",
-            "action-6": "hyprctl reload"
-  		}
+        "on-click" : "swaync-client -t"
     },
 
     "custom/arrow-left":  {

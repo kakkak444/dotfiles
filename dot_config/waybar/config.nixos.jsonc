@@ -2,14 +2,16 @@
     "layer": "top",
     "position": "top",
     "width": 1920,
-    "height": 20,
-    "margin": "15 0",
+    "height": 25,
+    "margin": "0 0",
 
     "group/left" : {
         "orientation": "horizontal",
         "modules" : [
             "cpu",
             "load",
+            "battery",
+            "power-profiles-daemon",
             "sway/workspaces",
             "mpris"
         ]
@@ -24,19 +26,17 @@
         },
         "modules" : [
             "custom/arrow-right",
-            "battery",
-            "cpu",
-            "load"
+            "battery"
         ]
     },
 
-    "group/left-hidden-top" : {
-        "orientation": "horizontal",
-        "modules" : [
-        	"power-profiles-daemon",
-        	"group/left-hidden"
-        ]
-    },
+    // "group/left-hidden-top" : {
+    //     "orientation": "horizontal",
+    //     "modules" : [
+    //     	"power-profiles-daemon",
+    //     	"group/left-hidden"
+    //     ]
+    // },
 
     "group/right" : {
         "orientation": "horizontal",
@@ -73,5 +73,5 @@
     "modules-center" : ["clock"],
     "modules-right"  : [ "group/right" /*, "group/right-hidden-top" */],
 
-    "include": [ "~/.config/waybar/modules.jsonc" ]
+    "include": [ "~/.config/waybar/modules.nixos.jsonc" ]
 }
