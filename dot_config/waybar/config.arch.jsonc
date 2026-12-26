@@ -10,7 +10,7 @@
         "modules" : [
             "cpu",
             "load",
-            "sway/workspaces",
+            "hyprland/workspaces",
             "mpris"
         ]
     },
@@ -24,7 +24,6 @@
         },
         "modules" : [
             "custom/arrow-right",
-            "battery",
             "cpu",
             "load"
         ]
@@ -41,9 +40,8 @@
     "group/right" : {
         "orientation": "horizontal",
         "modules" : [
-            "bluetooth",
+            // "bluetooth",
             "group/group-volume",
-            "group/group-backlight",
             "network",
             "tray",
             "memory",
