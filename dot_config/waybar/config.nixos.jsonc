@@ -3,7 +3,7 @@
     "position": "top",
     "width": 1920,
     "height": 20,
-    "margin": "15 0",
+    "margin": "0 0",
 
     "group/left" : {
         "orientation": "horizontal",
