@@ -20,14 +20,5 @@
       </object>
     </child>
 
-    <child><object class="GtkSeparatorMenuItem" id="separator"/></child>
-
-    <child>
-      <object class="GtkMenuItem" id="action-4">
-        <property name="label"> Network settings</property>
-      </object>
-    </child>
-
   </object>
 </interface>
-
