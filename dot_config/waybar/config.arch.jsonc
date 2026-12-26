@@ -10,7 +10,7 @@
         "modules" : [
             "cpu",
             "load",
-            "sway/workspaces",
+            "hyprland/workspaces",
             "mpris"
         ]
     },
@@ -24,7 +24,6 @@
         },
         "modules" : [
             "custom/arrow-right",
-            "battery",
             "cpu",
             "load"
         ]
@@ -41,9 +40,8 @@
     "group/right" : {
         "orientation": "horizontal",
         "modules" : [
-            "bluetooth",
+            // "bluetooth",
             "group/group-volume",
-            "group/group-backlight",
             "network",
             "tray",
             "memory",
@@ -73,5 +71,5 @@
     "modules-center" : ["clock"],
     "modules-right"  : [ "group/right" /*, "group/right-hidden-top" */],
 
-    "include": [ "~/.config/waybar/modules.jsonc" ]
+    "include": [ "~/.config/waybar/modules.arch.jsonc" ]
 }
